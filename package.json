@@ -1,0 +1,19 @@
+{
+  "name": "my-hostel-management",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.14.0",
+  "engines": { "node": ">=24.0.0", "pnpm": ">=10.0.0" },
+  "scripts": {
+    "dev": "pnpm --filter @mhm/shared build && pnpm --parallel --filter @mhm/web --filter @mhm/api dev",
+    "dev:web": "pnpm --filter @mhm/shared build && pnpm --filter @mhm/web dev",
+    "dev:api": "pnpm --filter @mhm/shared build && pnpm --filter @mhm/api dev",
+    "build": "pnpm --filter @mhm/shared build && pnpm --parallel --filter @mhm/web --filter @mhm/api build",
+    "lint": "pnpm -r --if-present lint",
+    "test": "pnpm --filter @mhm/shared build && pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,js,mjs,json,css,html}\" \"packages/**/*.{ts,js,mjs,json}\" \"*.json\" \"*.yaml\" README.md docs/architecture.md docs/folder-structure.md docs/development-setup.md",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx,js,mjs,json,css,html}\" \"packages/**/*.{ts,js,mjs,json}\" \"*.json\" \"*.yaml\" README.md docs/architecture.md docs/folder-structure.md docs/development-setup.md"
+  },
+  "devDependencies": { "prettier": "^3.6.2", "prettier-plugin-organize-imports": "^4.2.0" }
+}

@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitter:wght@600&family=Instrument+Sans:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bitter', ui-serif, Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-secondary: var(--secondary);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-on-warning-container: var(--on-warning-container);
+  --color-on-success-container: var(--on-success-container);
+  --color-dark-teal: #164e4a;
+  --color-plum: #673b63;
+  --color-taupe: #a89b8c;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+  --background: #faf8f5;
+  --foreground: #202927;
+  --card: #fffefd;
+  --primary: #164e4a;
+  --primary-foreground: #ffffff;
+  --muted-foreground: #68736f;
+  --border: #e3ded7;
+  --input: #d8d0c5;
+  --ring: #4b8b83;
+  --radius: 0.875rem;
+  --secondary: #673b63;
+  --surface-container: #f3efe9;
+  --surface-container-low: #ffffff;
+  --outline: #d8d0c5;
+  --outline-variant: #e8e2d9;
+  --primary-container: #e0f2f0;
+  --on-primary-container: #0b322f;
+  --secondary-container: #f5eaf4;
+  --on-secondary-container: #3e1e3b;
+  --on-surface-variant: #525b59;
+  --on-warning-container: #78350f;
+  --on-success-container: #14532d;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #141a19;
+  --foreground: #edf2f0;
+  --card: #1c2422;
+  --primary: #80b5b0;
+  --primary-foreground: #102724;
+  --muted-foreground: #a5b0ac;
+  --border: #303a37;
+  --input: #3c4844;
+  --ring: #91c5bf;
+  --secondary: #d09ac8;
+  --surface-container: #212726;
+  --surface-container-low: #191e1d;
+  --outline: #343d3b;
+  --outline-variant: #28302e;
+  --primary-container: #164e4a;
+  --on-primary-container: #e0f2f0;
+  --secondary-container: #673b63;
+  --on-secondary-container: #ffebf8;
+  --on-surface-variant: #a8b2b0;
+  --on-warning-container: #fef3c7;
+  --on-success-container: #dcfce7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgb(22 78 74 / 18%);
+}
+
+.dark ::selection {
+  background: rgb(128 181 176 / 25%);
+}
