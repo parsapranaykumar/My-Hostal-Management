@@ -37,7 +37,10 @@ export class ApiExceptionFilter implements ExceptionFilter {
     response.status(status).json({
       success: false,
       message,
-      error: { code: statusCode(status), details },
+      error: {
+        code: typeof responseObject?.code === 'string' ? responseObject.code : statusCode(status),
+        details,
+      },
       path: request.url,
       timestamp: new Date().toISOString(),
     });

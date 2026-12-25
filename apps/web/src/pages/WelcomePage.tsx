@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/features/auth/AuthProvider';
 import {
   ArrowRight,
   Bed,
@@ -287,6 +289,8 @@ function HostelScene({ dark }: { dark: boolean }) {
 }
 
 export function WelcomePage() {
+  const navigate = useNavigate();
+  const { status, signOut } = useAuth();
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [notice, setNotice] = useState('');
   const dark = theme === 'dark';
@@ -306,8 +310,8 @@ export function WelcomePage() {
     window.setTimeout(() => setNotice(''), 3600);
   }
 
-  const noticeButton = (label: string, message: string, className: string, icon = false) => (
-    <Button type="button" onClick={() => showNotice(message)} className={className}>
+  const noticeButton = (label: string, message: string, className: string, icon = false, route?: string) => (
+    <Button type="button" onClick={() => route ? navigate(route) : showNotice(message)} className={className}>
       {label}{icon && <ArrowRight size={18} aria-hidden="true" />}
     </Button>
   );
@@ -335,8 +339,14 @@ export function WelcomePage() {
               {dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
               <span className="hidden sm:inline">{dark ? 'Light' : 'Dark'}</span>
             </Button>
-            <Button variant="outline" size="sm" onClick={() => showNotice('Login will be available soon.')} className="h-9 rounded-full px-4">Login</Button>
-            {noticeButton('Get Started', 'Owner account setup will be available soon.', 'h-9 rounded-full bg-primary px-4 text-primary-foreground hover:opacity-90')}
+            {status === 'authenticated' ? (
+              <Button variant="outline" size="sm" onClick={() => { void signOut().catch(() => showNotice('Unable to sign out right now. Please try again.')); }} className="h-9 rounded-full px-4">Sign out</Button>
+            ) : (
+              <>
+                <Button variant="outline" size="sm" onClick={() => navigate('/sign-in')} className="h-9 rounded-full px-4">Login</Button>
+                {noticeButton('Get Started', '', 'h-9 rounded-full bg-primary px-4 text-primary-foreground hover:opacity-90', false, '/sign-up')}
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -354,7 +364,7 @@ export function WelcomePage() {
               Track beds across branches, automate monthly rent invoices, collect UPI payments, settle security deposits, and empower branch managers with role-based controls.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              {noticeButton('Create Owner Account', 'Owner account setup will be available soon.', 'h-11 gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:opacity-90', true)}
+              {noticeButton('Create Owner Account', '', 'h-11 gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:opacity-90', true, '/sign-up')}
               {noticeButton('Preview Owner Dashboard', 'The Owner Dashboard will be available soon.', 'h-11 gap-2 rounded-full border border-outline bg-surface-container-low px-5 text-sm font-medium hover:bg-surface-container')}
             </div>
             <div className="grid grid-cols-3 gap-3 border-t border-outline-variant pt-4">
@@ -424,8 +434,8 @@ export function WelcomePage() {
               <p className="mt-2 text-sm leading-5">Start with your Owner account or sign in to explore the interactive prototype.</p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <Button onClick={() => showNotice('Login will be available soon.')} className="h-10 rounded-full bg-surface-container-low px-5 text-sm text-foreground hover:bg-surface-container">Sign In</Button>
-              <Button onClick={() => showNotice('Owner account setup will be available soon.')} className="h-10 rounded-full bg-dark-teal px-5 text-sm text-white hover:opacity-90">Create Account</Button>
+              <Button onClick={() => navigate('/sign-in')} className="h-10 rounded-full bg-surface-container-low px-5 text-sm text-foreground hover:bg-surface-container">Sign In</Button>
+              <Button onClick={() => navigate('/sign-up')} className="h-10 rounded-full bg-dark-teal px-5 text-sm text-white hover:opacity-90">Create Account</Button>
             </div>
           </div>
         </section>
@@ -435,7 +445,7 @@ export function WelcomePage() {
         <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-3 px-4 text-center text-xs text-on-surface-variant sm:flex-row sm:px-6 sm:text-left lg:px-8">
           <p>My Hostel Management · Built for Indian Hostels, PGs &amp; Co-Living</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            {['Login', 'Owner Signup', 'Manager Invite', 'Forgot Password'].map((label) => <button key={label} type="button" onClick={() => showNotice(`${label} will be available soon.`)} className="hover:text-foreground">{label}</button>)}
+            {['Login', 'Owner Signup', 'Manager Invite', 'Forgot Password'].map((label) => <button key={label} type="button" onClick={() => label === 'Login' ? navigate('/sign-in') : label === 'Owner Signup' ? navigate('/sign-up') : showNotice(`${label} will be available soon.`)} className="hover:text-foreground">{label}</button>)}
           </div>
         </div>
       </footer>

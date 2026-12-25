@@ -12,9 +12,9 @@ Tailwind CSS v4 is wired through the Vite plugin. `components.json`, the `@` ali
 
 ## Backend modular monolith
 
-`apps/api` is one NestJS process. `src/modules` is reserved for business modules; the health module is the only initial API module. `src/database` owns the configurable Mongoose connection, and `src/common` holds cross-cutting foundations such as the exception filter. Controllers expose REST endpoints while future business logic belongs in module services. No business models or CRUD features are included.
+`apps/api` is one NestJS process. `src/modules` contains authentication and health modules; `src/database` owns the Mongoose connection, and `src/common` holds cross-cutting foundations such as the exception filter. Owner registration creates the owner and business together in a MongoDB transaction. Authentication uses hashed passwords and server-side sessions stored in MongoDB.
 
-The API uses `/api/v1`, a global transforming validation pipe, environment validation, CORS from configuration, and Swagger UI. When `MONGODB_URI` is blank, the API logs that database integration is disabled and starts without registering a Mongoose connection. The scaffold and health endpoint can therefore run without Atlas credentials.
+The API uses `/api/v1`, a global transforming validation pipe, environment validation, CORS from configuration, and Swagger UI. Startup requires a valid `MONGODB_URI` and a non-placeholder `SESSION_SECRET`. The health endpoint reports whether the API process responds; it is not a database readiness check.
 
 ## Shared package
 
@@ -22,4 +22,4 @@ The API uses `/api/v1`, a global transforming validation pipe, environment valid
 
 ## Frontend and API communication
 
-The web app reads its API base URL from `VITE_API_URL`, with a local development fallback. Browser requests will use the `/api/v1` REST API. Vite variables are public and must never contain secrets. Cookie and authentication behavior will be added when the authentication milestone begins.
+The web app reads its API base URL from `VITE_API_URL`, with a local development fallback. Browser requests use the `/api/v1` REST API with credentialed cookie sessions. Vite variables are public and must never contain secrets. The frontend restores the owner session on page load and protects owner routes. Dashboard, manager invitation, and password-recovery features are not implemented.

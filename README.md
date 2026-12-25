@@ -26,12 +26,12 @@ corepack pnpm --version
 ```sh
 pnpm install
 Copy-Item apps/web/.env.example apps/web/.env.local
-Copy-Item apps/api/.env.example apps/api/.env
+Copy-Item apps/api/.env.example apps/api/.env.local
 ```
 
 On macOS or Linux, use `cp` in place of `Copy-Item`.
 
-The API can start without MongoDB credentials. Its database connection stays lazy until a URI is configured. Add a local or Atlas URI to `apps/api/.env` when database-backed modules are introduced. The frontend only needs `VITE_API_URL`.
+The API requires `MONGODB_URI` and a strong `SESSION_SECRET` at startup. Copy `apps/api/.env.example` to `apps/api/.env.local`, then set those values and the optional trusted CA bundle path when your network requires it. Public owner registration and cookie-based sign-in are implemented; manager invitations, password recovery, and dashboards are not.
 
 ## Development commands
 

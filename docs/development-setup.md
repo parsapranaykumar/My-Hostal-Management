@@ -15,12 +15,12 @@ Create local files from the examples:
 
 ```powershell
 Copy-Item apps/web/.env.example apps/web/.env.local
-Copy-Item apps/api/.env.example apps/api/.env
+Copy-Item apps/api/.env.example apps/api/.env.local
 ```
 
-On macOS or Linux, use `cp`. The web file contains only the public API URL. The API file has `PORT`, `NODE_ENV`, `FRONTEND_URL`, optional `MONGODB_URI`, and a reserved placeholder `SESSION_SECRET`. Never commit local `.env` files or use the placeholder as a real secret.
+On macOS or Linux, use `cp`. The web file contains only the public API URL. The API file has `PORT`, `NODE_ENV`, `FRONTEND_URL`, required `MONGODB_URI`, and required `SESSION_SECRET`. Replace the session-secret placeholder with a randomly generated secret of at least 64 characters. `NODE_EXTRA_CA_CERTS` is optional and should point to a trusted CA bundle only when your network requires it; TLS certificate verification stays enabled. Never commit local `.env` files or use the placeholder as a real secret.
 
-When `MONGODB_URI` is blank, the API logs that database integration is disabled and starts without registering a Mongoose connection. Add an actual local or Atlas connection string only when needed for database work.
+The API loads `.env.local` before `.env` from `apps/api`. It validates the MongoDB URI and session secret at startup and connects through Mongoose. Owner registration, login, server-side sessions, logout, and session-protected routes are implemented. Google authentication, password recovery, manager invitations, and dashboards remain out of scope.
 
 ## Run locally
 
@@ -40,4 +40,4 @@ pnpm build
 pnpm format:check
 ```
 
-Vitest covers the frontend shell and shared package. Jest covers the API health controller. Add tests alongside future feature modules and components.
+Vitest covers the Home Page and frontend authentication provider. Jest covers owner authentication, the API health controller, and the exception filter.
